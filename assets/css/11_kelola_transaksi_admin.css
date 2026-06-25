@@ -1,0 +1,243 @@
+/* Page-Specific Styles for 11_Laman_Kelola_Transaksi_Admin */
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(26, 26, 26, 0.95);
+    border-bottom: 1px solid var(--demon-red, #FF003C);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--demon-red, #FF003C);
+}
+
+.nav-brand span {
+    color: var(--demon-red, #FF003C);
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-decoration: none;
+    margin: 0 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 5px var(--demon-red, #FF003C);
+}
+
+.btn-logout {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--demon-red, #FF003C);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    border: 1px solid var(--demon-red, #FF003C);
+    padding: 5px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: var(--demon-red, #FF003C);
+    color: var(--cyber-white, #F0F0F0);
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
+}
+
+body {
+    background-color: var(--bg-dark, #000000);
+    color: var(--cyber-white, #F0F0F0);
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(rgba(255, 0, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 60, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 20px;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+}
+
+/* Data Table Styling */
+.table-container {
+    background-color: var(--dark-grey, #1A1A1A);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow-x: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--demon-red, #FF003C);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 20px 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.admin-table td {
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(255, 0, 60, 0.05);
+}
+
+.td-items {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Inline Status Dropdown */
+.status-dropdown {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--cyber-white, #F0F0F0);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 140px;
+}
+
+.status-dropdown:focus {
+    outline: none;
+    border-color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Coloring for Dropdown Options */
+.status-dropdown option[value="pending"] { color: #FFD700; background: #1A1A1A; }
+.status-dropdown option[value="processing"] { color: #00F0FF; background: #1A1A1A; }
+.status-dropdown option[value="active"] { color: #00FF00; background: #1A1A1A; }
+.status-dropdown option[value="completed"] { color: #A0A0A0; background: #1A1A1A; }
+.status-dropdown option[value="cancelled"] { color: var(--demon-red, #FF003C); background: #1A1A1A; }
+
+.td-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Action Buttons */
+.btn-action {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--cyber-white, #F0F0F0);
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-action.verify:hover {
+    border-color: #00FF00;
+    color: #00FF00;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
+}
+
+.btn-action.time:hover {
+    border-color: #00F0FF;
+    color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.btn-action.view:hover {
+    border-color: var(--cyber-white, #F0F0F0);
+    color: var(--cyber-white, #F0F0F0);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 50px 5%;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .admin-table th, .admin-table td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .status-dropdown {
+        width: 100px;
+        font-size: 0.7rem;
+    }
+}

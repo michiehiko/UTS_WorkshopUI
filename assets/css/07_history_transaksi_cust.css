@@ -1,0 +1,261 @@
+/* Page-Specific Styles for 07_Laman_History_Transaksi_Cust */
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(26, 26, 26, 0.95);
+    border-bottom: 1px solid var(--demon-red, #FF003C);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--demon-red, #FF003C);
+}
+
+.nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-decoration: none;
+    margin: 0 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 5px var(--demon-red, #FF003C);
+}
+
+.cart-icon-container {
+    position: relative;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cart-icon-container:hover {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--demon-red, #FF003C);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+body {
+    background-color: var(--bg-dark, #000000);
+    color: var(--cyber-white, #F0F0F0);
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(rgba(255, 0, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 60, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.page-header {
+    margin-bottom: 50px;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* History List Container */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* History Card Items */
+.history-card {
+    background-color: var(--dark-grey, #1A1A1A);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 4px solid var(--demon-red, #FF003C);
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.history-card:hover {
+    background-color: rgba(26, 26, 26, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+    border-left-color: var(--demon-red, #FF003C);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Success Border specific */
+.history-card.success-border {
+    border-left-color: #00FF00;
+}
+.history-card.success-border:hover {
+    border-left-color: #00FF00;
+}
+
+.history-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.history-id {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.history-date {
+    font-family: 'Rajdhani', sans-serif;
+    color: #A0A0A0;
+    font-size: 0.9rem;
+}
+
+.history-items-summary {
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    font-size: 1rem;
+}
+
+.history-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+    min-width: 200px;
+}
+
+.history-total {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Status Badges */
+.status-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.status-badge.success {
+    color: #00FF00;
+    border: 1px solid #00FF00;
+    background-color: rgba(0, 255, 0, 0.05);
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+.status-badge.failed {
+    color: var(--demon-red, #FF003C);
+    border: 1px solid var(--demon-red, #FF003C);
+    background-color: rgba(255, 0, 60, 0.05);
+    text-shadow: 0 0 5px rgba(255, 0, 60, 0.5);
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+}
+
+.status-badge.pending {
+    color: #00F0FF;
+    border: 1px solid #00F0FF;
+    background-color: rgba(0, 240, 255, 0.05);
+    text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* Actions */
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--cyber-white, #F0F0F0);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 15px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--cyber-white, #F0F0F0);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 50px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .history-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .history-meta {
+        align-items: flex-start;
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

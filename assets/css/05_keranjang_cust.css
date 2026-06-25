@@ -1,0 +1,349 @@
+/* Page-Specific Styles for 05_Laman_Keranjang_Cust */
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(26, 26, 26, 0.95);
+    border-bottom: 1px solid var(--demon-red, #FF003C);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--demon-red, #FF003C);
+}
+
+.nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-decoration: none;
+    margin: 0 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 5px var(--demon-red, #FF003C);
+}
+
+.cart-icon-container {
+    position: relative;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cart-icon-container:hover {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--demon-red, #FF003C);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+body {
+    background-color: var(--bg-dark, #000000);
+    color: var(--cyber-white, #F0F0F0);
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(rgba(255, 0, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 60, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.page-header {
+    margin-bottom: 50px;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Cart Layout */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+/* Cart Items Section */
+.cart-items-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    background-color: var(--dark-grey, #1A1A1A);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.cart-item-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-category {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--demon-red, #FF003C);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.cart-item-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cart-item-price {
+    font-family: 'Rajdhani', sans-serif;
+    color: #A0A0A0;
+    font-size: 1.1rem;
+}
+
+/* Quantity Control & Remove */
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    height: 40px;
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1rem;
+    width: 35px;
+    height: 100%;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.qty-btn:hover {
+    color: var(--demon-red, #FF003C);
+}
+
+.qty-input {
+    background: transparent;
+    border: none;
+    color: var(--cyber-white, #F0F0F0);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    width: 40px;
+    height: 100%;
+}
+
+.qty-input:focus {
+    outline: none;
+}
+
+.btn-remove {
+    background: transparent;
+    border: none;
+    color: #A0A0A0;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-remove:hover {
+    color: var(--demon-red, #FF003C);
+    transform: scale(1.1);
+}
+
+/* Cart Summary Section */
+.cart-summary {
+    background-color: var(--dark-grey, #1A1A1A);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.summary-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--demon-red, #FF003C);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+@keyframes neon-pulse {
+    0% {
+        box-shadow: 0 0 5px var(--demon-red);
+    }
+
+    50% {
+        box-shadow: 0 0 15px var(--demon-red);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--demon-red);
+    }
+}
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--demon-red, #FF003C);
+    color: var(--cyber-white, #F0F0F0);
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    height: 50px;
+    width: 100%;
+    font-size: 1 rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+@media (max-width: 992px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 50px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item-img {
+        width: 100%;
+        height: 150px;
+    }
+
+    .cart-item-actions {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+}

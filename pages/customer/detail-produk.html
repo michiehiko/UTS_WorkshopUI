@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Phantom Netcafe</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/04_detail_produk_cust.css">
+</head>
+
+<body>
+
+    <!-- Shared Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="../../index.html" class="nav-brand logo">PHANTOM Netcafe</a>
+
+        <div class="nav-links">
+            <a href="user-dashboard.html">Dashboard</a>
+            <a href="user-katalog.html" class="active">Katalog</a>
+            <a href="arsip-artikel.html">Komunitas</a>
+            <a href="user-history.html">History</a>
+        </div>
+
+        <a href="user-cart.html" class="cart-icon-container">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge">2</span>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Back Button -->
+        <div class="back-btn-container">
+            <a href="user-katalog.html" class="btn-ghost-red">
+                <i class="fas fa-arrow-left"></i> Kembali ke Katalog
+            </a>
+        </div>
+
+        <!-- Product Detail Card -->
+        <article class="product-detail-card">
+
+            <!-- Left Side: Product Image -->
+            <div class="product-image-container">
+                <img src="https://i.pinimg.com/736x/b0/5b/47/b05b47f93f1c4c56f08cfa30c31469da.jpg"
+                    alt="VIP Room Private" class="product-image">
+            </div>
+
+            <!-- Right Side: Product Info -->
+            <div class="product-info-container">
+
+                <span class="product-category">Rental PC</span>
+                <h1 class="product-title">VIP Room - Private</h1>
+                <div class="product-price">Rp 25.000 <span
+                        style="font-size: 1rem; color: #A0A0A0; font-family: 'Rajdhani', sans-serif;">/ Jam</span></div>
+
+                <p class="product-description">
+                    Pengalaman gaming tingkat tinggi tanpa kompromi. VIP Room kami didesain khusus untuk privasi penuh
+                    dengan performa hardware rata kanan. Cocok untuk sesi streaming, turnamen online, atau sekadar
+                    menikmati game AAA dengan grafis memukau tanpa interupsi.
+                </p>
+
+                <ul class="product-features">
+                    <li><i class="fas fa-microchip"></i> VGA NVIDIA RTX 5090 24GB</li>
+                    <li><i class="fas fa-desktop"></i> Monitor Zowie 240Hz 1ms</li>
+                    <li><i class="fas fa-chair"></i> Kursi Gaming Ergonomis Premium</li>
+                    <li><i class="fas fa-volume-mute"></i> Ruangan Kedap Suara (Soundproof)</li>
+                </ul>
+
+                <!-- Add to Cart Actions -->
+                <div class="product-actions">
+                    <div class="quantity-control">
+                        <button class="qty-btn" aria-label="Kurangi jumlah"><i class="fas fa-minus"></i></button>
+                        <input type="text" class="qty-input" value="1" aria-label="Jumlah jam">
+                        <button class="qty-btn" aria-label="Tambah jumlah"><i class="fas fa-plus"></i></button>
+                    </div>
+
+                    <button class="btn-primary">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+</body>
+
+</html>

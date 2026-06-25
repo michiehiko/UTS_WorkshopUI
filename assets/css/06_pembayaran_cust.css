@@ -1,0 +1,348 @@
+/* Page-Specific Styles for 06_Laman_Pembayaran_Cust */
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(26, 26, 26, 0.95);
+    border-bottom: 1px solid var(--demon-red, #FF003C);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--demon-red, #FF003C);
+}
+
+.nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    text-decoration: none;
+    margin: 0 15px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 5px var(--demon-red, #FF003C);
+}
+
+.cart-icon-container {
+    position: relative;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cart-icon-container:hover {
+    color: var(--demon-red, #FF003C);
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--demon-red, #FF003C);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+body {
+    background-color: var(--bg-dark, #000000);
+    color: var(--cyber-white, #F0F0F0);
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(rgba(255, 0, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 60, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.back-btn-container {
+    margin-bottom: 30px;
+}
+
+.btn-ghost-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    background: transparent;
+    border: 1px solid var(--demon-red, #FF003C);
+    padding: 10px 20px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+}
+
+.btn-ghost-red:hover {
+    background-color: var(--demon-red, #FF003C);
+    color: var(--cyber-white, #F0F0F0);
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+}
+
+.page-header {
+    margin-bottom: 50px;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--demon-red, #FF003C);
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Payment Layout */
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+}
+
+/* Payment Section */
+.payment-section {
+    background-color: var(--dark-grey, #1A1A1A);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 40px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.payment-method-card {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.payment-method-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.payment-method-card input[type="radio"] {
+    display: none;
+}
+
+/* Active State for Payment Method using neon accent */
+.payment-method-card input[type="radio"]:checked + .method-content {
+    opacity: 1;
+}
+
+.payment-method-card:has(input[type="radio"]:checked) {
+    border-color: #00F0FF;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    background-color: rgba(0, 240, 255, 0.05);
+}
+
+.method-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.method-icon {
+    font-size: 2.5rem;
+    color: var(--cyber-white, #F0F0F0);
+}
+
+.payment-method-card:has(input[type="radio"]:checked) .method-icon {
+    color: #00F0FF;
+    text-shadow: 0 0 10px #00F0FF;
+}
+
+.method-name {
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--cyber-white, #F0F0F0);
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Payment Form Fields */
+.payment-form-group {
+    margin-bottom: 25px;
+}
+
+.payment-form-group label {
+    display: block;
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.payment-input {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--cyber-white, #F0F0F0);
+    padding: 15px;
+    border-radius: 4px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.payment-input:focus {
+    outline: none;
+    border-color: #00F0FF;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+/* Order Summary Section */
+.cart-summary {
+    background-color: var(--dark-grey, #1A1A1A);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Rajdhani', sans-serif;
+    color: #B0B0B0;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--demon-red, #FF003C);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+@keyframes neon-pulse {
+    0% {
+        box-shadow: 0 0 5px var(--demon-red);
+    }
+
+    50% {
+        box-shadow: 0 0 15px var(--demon-red);
+    }
+
+    100% {
+        box-shadow: 0 0 5px var(--demon-red);
+    }
+}
+
+.btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--demon-red, #FF003C);
+    color: var(--cyber-white, #F0F0F0);
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    height: 50px;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+@media (max-width: 992px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 50px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}

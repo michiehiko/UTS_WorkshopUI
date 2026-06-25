@@ -1,0 +1,881 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap');
+
+:root {
+    --bg-dark: #000000;
+    --demon-red: #FF003C;
+    --dark-grey: #1A1A1A;
+    --cyber-white: #F0F0F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Overlay section: garis laser merah tipis di section dan header */
+section,
+header {
+    background-image:
+        linear-gradient(rgba(255, 0, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 60, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial {
+    background-image: radial-gradient(rgba(255, 0, 60, 0.2) 2px, transparent 2px) !important;
+    background-size: 30px 30px !important;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--cyber-white);
+    font-family: 'Rajdhani', sans-serif;
+    line-height: 1.6;
+}
+
+/* Bagian navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid rgba(255, 0, 60, 0.3);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--cyber-white);
+    text-shadow: 0 0 10px var(--demon-red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: glitch-anim 4s infinite alternate;
+}
+
+.logo:hover {
+    animation: none;
+    color: var(--demon-red);
+    text-shadow: 0 0 30px var(--demon-red);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--cyber-white);
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--demon-red);
+}
+
+.btn-signup {
+    background: transparent;
+    border: 2px solid var(--demon-red);
+    color: var(--demon-red);
+    font-family: 'Orbitron', sans-serif;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.btn-signup:hover {
+    background: var(--demon-red);
+    color: white;
+    box-shadow: 0 0 15px var(--demon-red);
+}
+
+/* Bagian hero */
+.hero {
+    text-align: center;
+    padding: 80px 5%;
+    position: relative;
+    z-index: 1;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 0, 60, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    color: var(--cyber-white);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0px var(--demon-red), 0 0 30px rgba(255, 0, 60, 0.5);
+}
+
+.hero p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    color: #FFFFFF;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.btn-getstarted {
+    background: var(--demon-red);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    border: none;
+    padding: 12px 30px;
+    margin: 20px 0;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-getstarted:hover {
+    box-shadow: 0 0 20px var(--demon-red);
+    animation: neon-pulse 1.5s infinite alternate;
+    background-color: var(--demon-red);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.main-image-placeholder {
+    width: 80%;
+    height: 400px;
+    margin: 40px auto;
+    border: 2px solid var(--demon-red);
+    background: var(--dark-grey);
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.15);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* Bagian testimonial */
+.testimonial {
+    text-align: center;
+    padding: 40px 5%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.testimonial blockquote {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--cyber-white);
+    margin-bottom: 15px;
+}
+
+.testimonial .author {
+    color: var(--demon-red);
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Bagian spesifikasi produk */
+.pro-specs {
+    background-color: var(--dark-grey);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 10%;
+    margin-top: 40px;
+    border-top: 1px solid var(--demon-red);
+    border-bottom: 1px solid var(--demon-red);
+}
+
+.specs-content {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.specs-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: var(--cyber-white);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.specs-content p {
+    font-size: 1.1rem;
+    color: #B0B0B0;
+    margin-bottom: 30px;
+}
+
+.author-detail {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: var(--cyber-white);
+}
+
+.dot-indicator {
+    width: 15px;
+    height: 15px;
+    background-color: var(--demon-red);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 15px;
+    box-shadow: 0 0 10px var(--demon-red);
+}
+
+.specs-images {
+    flex: 1;
+    position: relative;
+    height: 350px;
+}
+
+.box {
+    width: 80%;
+    height: 250px;
+    border: 2px solid var(--demon-red);
+    position: absolute;
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.2);
+}
+
+.box-1 {
+    background-image: url('../img/keyboard.jpg');
+    background-size: cover;
+    background-position: center;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.box-2 {
+    background-image: url('../img/rtx.jpg');
+    background-size: cover;
+    background-position: center;
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+}
+
+/* Bagian services */
+.services {
+    text-align: center;
+    padding: 80px 5%;
+    background-color: #000;
+}
+
+.services h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: var(--cyber-white);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.services-subtitle {
+    font-size: 1.1rem;
+    color: #A0A0A0;
+    margin-bottom: 50px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-item {
+    background-color: var(--dark-grey);
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+}
+
+.service-item:hover {
+    border: 1px solid var(--demon-red);
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.1);
+    transform: translateY(-5px);
+}
+
+/* Container Ikon */
+.service-img {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+    font-size: 3rem;
+}
+
+.service-icon {
+    color: var(--demon-red);
+    filter: drop-shadow(0 0 10px var(--demon-red));
+    z-index: 2;
+}
+
+.service-item h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.service-item p {
+    font-size: 0.95rem;
+    color: #B0B0B0;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.learn-more {
+    text-decoration: none;
+    color: var(--demon-red);
+    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+
+    margin-top: auto;
+}
+
+.learn-more:hover {
+    letter-spacing: 1px;
+}
+
+/* Bagian fitur unggulan */
+.highlight-feature {
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background-color: var(--dark-grey);
+    border-top: 1px solid var(--demon-red);
+}
+
+.highlight-image-placeholder {
+    flex: 1;
+    height: 350px;
+    background-color: #000;
+    border: 2px solid var(--demon-red);
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.2);
+}
+
+.highlight-content {
+    flex: 1;
+    padding-left: 60px;
+}
+
+.highlight-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.highlight-content p {
+    color: #B0B0B0;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.btn-learn {
+    background: transparent;
+    border: 1px solid var(--cyber-white);
+    color: var(--cyber-white);
+    padding: 10px 25px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-learn:hover {
+    background: var(--cyber-white);
+    color: #000;
+}
+
+/* Bagian CTA daftar */
+.cta-signup {
+    text-align: center;
+    padding: 80px 5%;
+    background-color: #000;
+}
+
+.cta-signup h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyber-white);
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.signup-form input {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--dark-grey);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--cyber-white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    outline: none;
+}
+
+.signup-form input:focus {
+    border-color: var(--demon-red);
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.3);
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--demon-red);
+    color: white;
+    border: none;
+    padding: 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 0 20px var(--demon-red);
+    animation: neon-pulse 1.5s infinite alternate;
+    background-color: var(--demon-red);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* Bagian footer */
+.footer {
+    background-color: #000;
+    padding: 60px 5% 30px 5%;
+    border-top: 2px solid var(--dark-grey);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+    ;
+}
+
+.footer-column h4 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--demon-red);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.footer-column a {
+    display: block;
+    color: var(--cyber-white);
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--demon-red);
+    padding-left: 8px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 0, 60, 0.2);
+    padding-top: 30px;
+}
+
+.geom-shape {
+    position: absolute;
+    z-index: -1;
+    opacity: 0.9;
+}
+
+/* Lingkaran neon dekoratif */
+.circle-neon {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #B026FF;
+    border-radius: 50%;
+    top: 10%;
+    left: 8%;
+    box-shadow: 0 0 25px rgba(176, 38, 255, 0.5), inset 0 0 15px rgba(176, 38, 255, 0.3);
+    animation: float-pulse 3s infinite ease-in-out alternate;
+}
+
+/* Kotak neon dekoratif */
+.box-neon {
+    width: 90px;
+    height: 90px;
+    border: 4px solid #00F0FF;
+    bottom: 20%;
+    right: 10%;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.5), inset 0 0 15px rgba(0, 240, 255, 0.3);
+    animation: float-spin 5s infinite linear;
+}
+
+/* Silang neon dekoratif dengan flicker */
+.cross-neon {
+    width: 35px;
+    height: 35px;
+    background:
+        linear-gradient(#3fc011 0 0) center/3px 100% no-repeat,
+        linear-gradient(#4ec404 0 0) center/100% 3px no-repeat;
+    top: 38%;
+    right: 15%;
+    animation: spin-anim 1s linear infinite, neon-flicker 1.5s infinite alternate;
+}
+
+/* Animasi pulse untuk lingkaran neon */
+@keyframes float-pulse {
+    0% {
+        transform: translateY(0px) scale(1);
+    }
+
+    100% {
+        transform: translateY(-40px) scale(1.15);
+        filter: brightness(1.3);
+    }
+}
+
+/* Animasi melayang dan berputar untuk kotak neon */
+@keyframes float-spin {
+    0% {
+        transform: translateY(0px) rotate(45deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(135deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(225deg);
+    }
+}
+
+/* Animasi rotasi untuk silang neon */
+@keyframes spin-anim {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animasi flicker untuk efek silang neon */
+@keyframes neon-flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.1;
+        transform: scale(1.2) skew(10deg);
+    }
+}
+
+.glitch-line {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--demon-red), transparent);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.line-1 {
+    top: 20%;
+    animation: scanline 4s linear infinite;
+}
+
+.line-2 {
+    top: 60%;
+    animation: scanline 6s linear infinite reverse;
+}
+
+/* Animasi scanline untuk garis glitch horizontal */
+@keyframes scanline {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+}
+
+/* Animasi kedip partikel untuk titik cahaya kecil */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--cyber-white);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--cyber-white);
+    z-index: -1;
+    animation: blink-particle 2s infinite;
+}
+
+.p-1 {
+    top: 15%;
+    left: 40%;
+    animation-delay: 0.5s;
+}
+
+.p-2 {
+    bottom: 30%;
+    right: 35%;
+    animation-delay: 1.2s;
+}
+
+@keyframes blink-particle {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Efek glow pulse untuk tombol saat hover */
+@keyframes neon-pulse {
+    0% {
+        box-shadow: 0 0 5px var(--demon-red);
+    }
+
+    100% {
+        box-shadow: 0 0 20px var(--demon-red), 0 0 30px var(--demon-red);
+    }
+}
+
+@keyframes glitch-anim {
+    0% {
+        transform: translate(0);
+        text-shadow: 0 0 10px var(--demon-red);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+        text-shadow: 2px -2px 0px #00F0FF, -2px 2px 0px var(--demon-red);
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+        text-shadow: 0 0 10px var(--demon-red);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+        text-shadow: -2px 2px 0px #00F0FF, 2px -2px 0px var(--demon-red);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+        text-shadow: 0 0 10px var(--demon-red);
+    }
+
+    100% {
+        transform: translate(0);
+        text-shadow: 0 0 10px var(--demon-red);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media screen and (max-width: 768px) {
+    section {
+        padding: 50px 5% !important;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-links li {
+        margin: 0;
+    }
+
+    .hero {
+        padding: 40px 5%;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    .main-image-placeholder {
+        width: 100%;
+        height: 250px;
+        margin-top: 20px;
+    }
+
+    .pro-specs {
+        display: block;
+        padding: 60px 5% 80px 5%;
+        text-align: center;
+    }
+
+    .specs-content {
+        width: 100%;
+        padding-right: 0;
+        margin-bottom: 60px;
+    }
+
+    .specs-content h2 {
+        font-size: 2rem;
+    }
+
+    .author-detail {
+        justify-content: center;
+    }
+
+    .specs-images {
+        width: 100%;
+        height: 320px;
+        position: relative;
+        margin: 0 auto;
+    }
+
+    .box {
+        width: 70%;
+        height: 200px;
+        position: absolute;
+    }
+
+    .box-1 {
+        top: 0;
+        left: 50%;
+        transform: translateX(-55%);
+        z-index: 1;
+    }
+
+    .box-2 {
+        top: 100px;
+        left: 50%;
+        transform: translateX(-45%);
+        z-index: 2;
+    }
+
+    .services h2 {
+        font-size: 2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .highlight-feature {
+        flex-direction: column;
+        padding: 60px 5%;
+        text-align: center;
+    }
+
+    .highlight-image-placeholder {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .highlight-content {
+        padding-left: 0;
+    }
+
+    .highlight-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .footer {
+        padding: 40px 5%;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 20px;
+    }
+}

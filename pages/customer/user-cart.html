@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - Phantom Netcafe</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/05_keranjang_cust.css">
+</head>
+
+<body>
+
+    <!-- Shared Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="../../index.html" class="nav-brand logo">PHANTOM Netcafe</a>
+
+        <div class="nav-links">
+            <a href="user-dashboard.html">Dashboard</a>
+            <a href="user-katalog.html">Katalog</a>
+            <a href="arsip-artikel.html">Komunitas</a>
+            <a href="user-history.html">History</a>
+        </div>
+
+        <a href="user-cart.html" class="cart-icon-container">
+            <i class="fas fa-shopping-cart"
+                style="color: var(--demon-red); text-shadow: 0 0 10px var(--demon-red);"></i>
+            <span class="cart-badge">2</span>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Keranjang Belanja</h1>
+            <p class="page-subtitle">Periksa kembali pesanan Anda sebelum melanjutkan ke pembayaran.</p>
+        </header>
+
+        <!-- Cart Layout (Grid) -->
+        <div class="cart-layout">
+
+            <!-- Left Side: Cart Items List -->
+            <div class="cart-items-container">
+
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <img src="https://i.pinimg.com/736x/b0/5b/47/b05b47f93f1c4c56f08cfa30c31469da.jpg" alt="VIP Room"
+                        class="cart-item-img">
+                    <div class="cart-item-details">
+                        <span class="cart-item-category">Rental PC</span>
+                        <h3 class="cart-item-title">VIP Room - Private</h3>
+                        <div class="cart-item-price">Rp 25.000 / Jam</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-control">
+                            <button class="qty-btn" aria-label="Kurangi jumlah"><i class="fas fa-minus"></i></button>
+                            <input type="text" class="qty-input" value="2" aria-label="Jumlah">
+                            <button class="qty-btn" aria-label="Tambah jumlah"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <button class="btn-remove" aria-label="Hapus item" title="Hapus"><i
+                                class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <img src="https://i.pinimg.com/1200x/f0/71/9f/f0719ffc75c241e47f97a528b9673e92.jpg" alt="Chococinno"
+                        class="cart-item-img">
+                    <div class="cart-item-details">
+                        <span class="cart-item-category">Menu Cafe</span>
+                        <h3 class="cart-item-title">Chococino Phantom</h3>
+                        <div class="cart-item-price">Rp 18.000</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-control">
+                            <button class="qty-btn" aria-label="Kurangi jumlah"><i class="fas fa-minus"></i></button>
+                            <input type="text" class="qty-input" value="1" aria-label="Jumlah">
+                            <button class="qty-btn" aria-label="Tambah jumlah"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <button class="btn-remove" aria-label="Hapus item" title="Hapus"><i
+                                class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <aside class="cart-summary">
+                <h2 class="summary-title">Ringkasan Pesanan</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Rp 68.000</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Pajak (10%)</span>
+                    <span>Rp 6.800</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>Rp 74.800</span>
+                </div>
+
+                <!-- Checkout Button -->
+                <a href="user-payment.html" class="btn-primary">
+                    Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                </a>
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

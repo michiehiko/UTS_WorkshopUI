@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Artikel - Phantom Admin</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/08_kelola_artikel_admin.css">
+</head>
+
+<body>
+
+    <!-- Administrator Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="admin-dashboard.html" class="nav-brand logo">PHANTOM <span>ADMIN</span></a>
+
+        <div class="nav-links">
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="admin-artikel.html">Artikel</a>
+            <a href="admin-produk.html">Katalog</a>
+            <a href="admin-transaksi.html">Transaksi</a>
+            <a href="admin-pengguna.html">Pengguna</a>
+        </div>
+
+        <a href="../../index.html" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Admin Header Section -->
+        <header class="admin-header">
+            <h1 class="page-title">Manajemen Komunitas & Event</h1>
+            <button id="btn-tambah" class="btn-primary">
+                <i class="fas fa-plus"></i> Tambah Artikel
+            </button>
+        </header>
+
+        <!-- Article Data Table -->
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Banner</th>
+                        <th>Judul Artikel</th>
+                        <th>Kategori</th>
+                        <th>Tanggal Terbit</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#ART-001</td>
+                        <td class="td-img"><img
+                                src="https://i.pinimg.com/1200x/6b/e1/d9/6be1d9bd7ebfcb2f7ceedb34922c0187.jpg"
+                                alt="Banner"></td>
+                        <td>Nobar Valorant Champions 2026 Grand Final</td>
+                        <td>Nobar</td>
+                        <td>15 Jun 2026</td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#ART-002</td>
+                        <td class="td-img"><img
+                                src="https://i.pinimg.com/1200x/5f/d3/87/5fd387048637e024a1b12f3b14b48ef4.jpg"
+                                alt="Banner"></td>
+                        <td>Upgrade Hardware: RTX 5090 Kini Hadir di VIP Room</td>
+                        <td>Update</td>
+                        <td>10 May 2026</td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modal Overlay for Add/Edit Article -->
+        <div id="crud-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modal-title-text"><i class="fas fa-file-alt"></i> Form Artikel</h2>
+                    <button class="btn-close-modal" id="btn-close" aria-label="Close modal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="artikel-form" action="#" method="POST">
+                        <div class="form-group">
+                            <label for="judul">Judul Artikel</label>
+                            <input type="text" id="judul" class="admin-input" placeholder="Masukkan judul artikel"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="kategori">Kategori</label>
+                            <select id="kategori" class="admin-input" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="nobar">Nobar & Event</option>
+                                <option value="update">Update Fasilitas</option>
+                                <option value="promo">Promo & Diskon</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="url_banner">URL Banner Image</label>
+                            <input type="url" id="url_banner" class="admin-input"
+                                placeholder="https://example.com/image.jpg">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="konten">Konten Artikel</label>
+                            <textarea id="konten" class="admin-input" placeholder="Tuliskan isi artikel di sini..."
+                                required></textarea>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary" id="btn-cancel">Batal</button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Simpan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('crud-modal');
+            const btnTambah = document.getElementById('btn-tambah');
+            const btnClose = document.getElementById('btn-close');
+            const btnCancel = document.getElementById('btn-cancel');
+
+            // Also select edit buttons from table to show modal
+            const editButtons = document.querySelectorAll('.btn-action.edit');
+
+            // Open Modal Function
+            const openModal = () => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('visible');
+                }, 10);
+            };
+
+            // Close Modal Function
+            const closeModal = () => {
+                modal.classList.remove('visible');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // Wait for transition
+            };
+
+            // Event Listeners
+            btnTambah.addEventListener('click', openModal);
+            btnClose.addEventListener('click', closeModal);
+            btnCancel.addEventListener('click', closeModal);
+
+            editButtons.forEach(btn => {
+                btn.addEventListener('click', openModal);
+            });
+
+            // Close on outside click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

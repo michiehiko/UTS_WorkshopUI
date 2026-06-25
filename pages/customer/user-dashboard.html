@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Phantom Netcafe</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/12_dashboard_cust.css">
+</head>
+
+<body>
+
+    <!-- Shared Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="../../index.html" class="nav-brand logo">PHANTOM Netcafe</a>
+
+        <div class="nav-links">
+            <a href="user-dashboard.html" class="active">Dashboard</a>
+            <a href="user-katalog.html">Katalog</a>
+            <a href="arsip-artikel.html">Komunitas</a>
+            <a href="user-history.html">History</a>
+        </div>
+
+        <a href="user-cart.html" class="cart-icon-container">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge">2</span>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="welcome-msg">
+                <h1>Welcome Back, Akari</h1>
+                <p>Siap untuk mendominasi match hari ini?</p>
+            </div>
+            <a href="user-katalog.html" class="btn-book-pc">
+                <i class="fas fa-desktop"></i> Booking PC Sekarang
+            </a>
+        </div>
+
+        <!-- Real-Time Status Widgets -->
+        <h2 class="section-title">Status Aktif</h2>
+        <div class="status-widgets">
+
+            <!-- Active PC Rental Widget -->
+            <div class="status-card active-pc">
+                <i class="fas fa-gamepad status-icon"></i>
+                <div class="status-header">
+                    <span class="status-title">Rental PC Saat Ini</span>
+                    <span class="status-badge running">Running</span>
+                </div>
+                <div class="status-detail">VIP Room - PC #04</div>
+                <div class="status-highlight" id="billing-timer">01:45:30</div>
+                <div class="status-detail" style="font-size: 0.85rem; margin-top: 10px;">Waktu tersisa</div>
+            </div>
+
+            <!-- Active F&B Order Widget -->
+            <div class="status-card active-order">
+                <i class="fas fa-hamburger status-icon"></i>
+                <div class="status-header">
+                    <span class="status-title">Pesanan Cafe</span>
+                    <span class="status-badge processing">Processing</span>
+                </div>
+                <div class="status-detail">Order #TRX-9904</div>
+                <div class="status-detail" style="color: var(--cyber-white); margin-top: 5px;">2x Kopi Susu, 1x Nasi
+                    Goreng</div>
+                <div class="status-detail" style="font-size: 0.85rem; margin-top: 15px; color: #00F0FF;">Sedang
+                    disiapkan oleh staf...</div>
+            </div>
+
+        </div>
+
+        <!-- Community News / Updates -->
+        <h2 class="section-title">Berita & Event Terkini</h2>
+        <div class="article-grid">
+
+            <!-- News Card 1 -->
+            <a href="artikel-detail.html" class="article-card">
+                <img src="https://i.pinimg.com/1200x/6b/e1/d9/6be1d9bd7ebfcb2f7ceedb34922c0187.jpg" alt="Nobar Valorant"
+                    class="article-card-img">
+                <div class="article-card-content">
+                    <span class="article-category">Nobar</span>
+                    <h3 class="article-title">Nobar Valorant Champions 2026 Grand Final</h3>
+                    <p class="article-excerpt">Saksikan pertempuran puncak VCT bersama komunitas. Free flow drink dan
+                        doorprize menanti!</p>
+                    <div class="article-meta">
+                        <span><i class="far fa-calendar-alt"></i> 10 Jun 2026</span>
+                        <span>Baca selengkapnya <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- News Card 2 -->
+            <a href="artikel-detail.html" class="article-card">
+                <img src="https://i.pinimg.com/1200x/5f/d3/87/5fd387048637e024a1b12f3b14b48ef4.jpg"
+                    alt="Update Fasilitas" class="article-card-img">
+                <div class="article-card-content">
+                    <span class="article-category" style="color: #3fc011;">Update</span>
+                    <h3 class="article-title">Upgrade Massal: Monitor Zowie 240Hz di Seluruh VIP Room</h3>
+                    <p class="article-excerpt">Kami meningkatkan standar kompetitif. Nikmati aim yang lebih presisi
+                        dengan monitor baru kami.</p>
+                    <div class="article-meta">
+                        <span><i class="far fa-calendar-alt"></i> 05 Jun 2026</span>
+                        <span>Baca selengkapnya <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- News Card 3 -->
+            <a href="artikel-detail.html" class="article-card">
+                <img src="https://i.pinimg.com/1200x/7f/e2/e7/7fe2e72383990b6dfcc2f41eb5e79f50.jpg" alt="Mabar CS2"
+                    class="article-card-img">
+                <div class="article-card-content">
+                    <span class="article-category" style="color: #00F0FF;">Mabar</span>
+                    <h3 class="article-title">Weekend Mabar: CS2 Faceit Grind</h3>
+                    <p class="article-excerpt">Cari party untuk push ELO Faceit? Datang ke Phantom hari sabtu ini, kita
+                        sediakan area khusus.</p>
+                    <div class="article-meta">
+                        <span><i class="far fa-calendar-alt"></i> 02 Jun 2026</span>
+                        <span>Baca selengkapnya <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+        const timerElement = document.querySelector('.status-highlight');
+        let timeText = timerElement.textContent;
+        let [hours, minutes, seconds] = timeText.split(':').map(Number);
+
+        let totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+
+        const timer = setInterval(() => {
+            if (totalSeconds <= 0) {
+                clearInterval(timer);
+                timerElement.textContent = "00:00:00";
+                return;
+            }
+
+            totalSeconds--;
+
+            let h = Math.floor(totalSeconds / 3600);
+            let m = Math.floor((totalSeconds % 3600) / 60);
+            let s = totalSeconds % 60;
+
+            h = String(h).padStart(2, '0');
+            m = String(m).padStart(2, '0');
+            s = String(s).padStart(2, '0');
+
+            timerElement.textContent = `${h}:${m}:${s}`;
+
+        }, 1000);
+    </script>
+</body>
+
+</html>

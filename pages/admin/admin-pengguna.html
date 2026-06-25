@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pengguna - Phantom Admin</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/10_kelola_pengguna_admin.css">
+</head>
+
+<body>
+
+    <!-- Administrator Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="admin-dashboard.html" class="nav-brand logo">PHANTOM <span>ADMIN</span></a>
+
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-artikel.html">Artikel</a>
+            <a href="admin-produk.html">Katalog</a>
+            <a href="admin-transaksi.html">Transaksi</a>
+            <a href="admin-pengguna.html" class="active">Pengguna</a>
+        </div>
+
+        <a href="../../index.html" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Admin Header Section -->
+        <header class="admin-header">
+            <h1 class="page-title">Manajemen Akun Pengguna</h1>
+            <a href="#form-tambah" class="btn-primary">
+                <i class="fas fa-user-plus"></i> Tambah Akun
+            </a>
+        </header>
+
+        <!-- Users Data Table -->
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID User</th>
+                        <th>Nama Pengguna</th>
+                        <th>Email</th>
+                        <th>Tanggal Daftar</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- User 1 -->
+                    <tr>
+                        <td style="font-family: 'Orbitron', sans-serif; color: var(--cyber-white);">#USR-8001</td>
+                        <td>Akito Yamada</td>
+                        <td>Akito Yamada@cyber.net</td>
+                        <td>01 Jun 2026</td>
+                        <td><span class="status-badge active">Aktif</span></td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit Pengguna"><i
+                                    class="fas fa-user-edit"></i></button>
+                            <button class="btn-action delete" title="Ban Pengguna"><i
+                                    class="fas fa-user-slash"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- User 2 -->
+                    <tr>
+                        <td style="font-family: 'Orbitron', sans-serif; color: var(--cyber-white);">#USR-8002</td>
+                        <td>Sherly Basudara</td>
+                        <td>sherly.pro@stream.io</td>
+                        <td>15 May 2026</td>
+                        <td><span class="status-badge active">Aktif</span></td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit Pengguna"><i
+                                    class="fas fa-user-edit"></i></button>
+                            <button class="btn-action delete" title="Ban Pengguna"><i
+                                    class="fas fa-user-slash"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- User 3 -->
+                    <tr>
+                        <td style="font-family: 'Orbitron', sans-serif; color: var(--cyber-white);">#USR-8003</td>
+                        <td>Hacker Anon</td>
+                        <td>anon_cheat@dark.net</td>
+                        <td>20 Apr 2026</td>
+                        <td><span class="status-badge banned">Banned</span></td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit Pengguna"><i
+                                    class="fas fa-user-edit"></i></button>
+                            <button class="btn-action edit" title="Pulihkan Pengguna"
+                                style="border-color: #00FF00; color: #00FF00;"><i
+                                    class="fas fa-user-check"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Add/Edit User Form (Simulation) -->
+        <section id="form-tambah" class="admin-form-container">
+            <h2 class="form-title"><i class="fas fa-user-cog"></i> Form Manajemen Pengguna</h2>
+            <form action="#" method="POST">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama_lengkap">Nama Lengkap</label>
+                        <input type="text" id="nama_lengkap" class="admin-input" placeholder="Masukkan nama pengguna"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" class="admin-input" placeholder="email@contoh.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password Baru (Kosongkan jika tidak diubah)</label>
+                        <input type="password" id="password" class="admin-input" placeholder="••••••••">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status_akun">Status Akun</label>
+                        <select id="status_akun" class="admin-input" required>
+                            <option value="aktif">Aktif</option>
+                            <option value="banned">Banned / Suspend</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="text-align: right; margin-top: 30px;">
+                    <button type="submit" class="btn-primary" style="width: auto;">
+                        <i class="fas fa-save"></i> Simpan Data Pengguna
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

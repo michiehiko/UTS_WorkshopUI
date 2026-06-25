@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi - Phantom Netcafe</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/07_history_transaksi_cust.css">
+</head>
+
+<body>
+
+    <!-- Shared Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="../../index.html" class="nav-brand logo">PHANTOM Netcafe</a>
+
+        <div class="nav-links">
+            <a href="user-dashboard.html">Dashboard</a>
+            <a href="user-katalog.html">Katalog</a>
+            <a href="arsip-artikel.html">Komunitas</a>
+            <a href="user-history.html" class="active">History</a>
+        </div>
+
+        <a href="user-cart.html" class="cart-icon-container">
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Riwayat Transaksi</h1>
+            <p class="page-subtitle">Pantau seluruh aktivitas penyewaan dan pembelian Anda di sini.</p>
+        </header>
+
+        <!-- Transaction List -->
+        <div class="history-list">
+            
+            <!-- History Card 1: Success -->
+            <div class="history-card success-border">
+                <div class="history-details">
+                    <span class="history-id">#TRX-9901-X</span>
+                    <span class="history-date"><i class="far fa-calendar-alt"></i> 10 Jun 2026, 14:30 WIB</span>
+                    <div class="history-items-summary">
+                        1x VIP Room - Private (2 Jam), 1x Kopi Susu Hacker
+                    </div>
+                </div>
+                <div class="history-meta">
+                    <span class="status-badge success">Sukses</span>
+                    <span class="history-total">Rp 68.000</span>
+                    <a href="#" class="btn-ghost" aria-label="Lihat Invoice"><i class="fas fa-file-invoice"></i> Invoice</a>
+                </div>
+            </div>
+
+            <!-- History Card 2: Pending -->
+            <div class="history-card">
+                <div class="history-details">
+                    <span class="history-id">#TRX-9902-Y</span>
+                    <span class="history-date"><i class="far fa-calendar-alt"></i> 12 Jun 2026, 18:00 WIB</span>
+                    <div class="history-items-summary">
+                        1x Tiket Nobar VCT Grand Final
+                    </div>
+                </div>
+                <div class="history-meta">
+                    <span class="status-badge pending">Pending</span>
+                    <span class="history-total">Rp 50.000</span>
+                    <a href="user-payment.html" class="btn-ghost" aria-label="Lanjutkan Pembayaran"><i class="fas fa-arrow-right"></i> Bayar</a>
+                </div>
+            </div>
+
+            <!-- History Card 3: Failed -->
+            <div class="history-card">
+                <div class="history-details">
+                    <span class="history-id">#TRX-9890-Z</span>
+                    <span class="history-date"><i class="far fa-calendar-alt"></i> 05 Jun 2026, 09:15 WIB</span>
+                    <div class="history-items-summary">
+                        1x Regular Room (1 Jam)
+                    </div>
+                </div>
+                <div class="history-meta">
+                    <span class="status-badge failed">Dibatalkan</span>
+                    <span class="history-total">Rp 8.000</span>
+                    <a href="#" class="btn-ghost" aria-label="Lihat Detail"><i class="fas fa-info-circle"></i> Detail</a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

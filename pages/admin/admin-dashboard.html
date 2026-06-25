@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Phantom Admin</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/13_dashboard_admin.css">
+</head>
+
+<body>
+
+    <!-- Administrator Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="admin-dashboard.html" class="nav-brand logo">PHANTOM <span>ADMIN</span></a>
+
+        <div class="nav-links">
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="admin-artikel.html">Artikel</a>
+            <a href="admin-produk.html">Katalog</a>
+            <a href="admin-transaksi.html">Transaksi</a>
+            <a href="admin-pengguna.html">Pengguna</a>
+        </div>
+
+        <a href="../../index.html" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Admin Header Section -->
+        <header class="admin-header">
+            <h1 class="page-title">Overview Operasional</h1>
+            <div class="datetime-display">
+                <i class="far fa-calendar-alt"></i> Senin, 01 Jun 2026 | 15:30 WIB
+            </div>
+        </header>
+
+        <!-- Summary Widgets -->
+        <div class="dashboard-widgets">
+            
+            <!-- Widget 1: PC Rentals -->
+            <div class="widget-card pc">
+                <i class="fas fa-desktop widget-icon"></i>
+                <div class="widget-content">
+                    <div class="widget-title">Active PC Rentals</div>
+                    <div class="widget-value">42 / 50</div>
+                </div>
+            </div>
+
+            <!-- Widget 2: Community Events -->
+            <div class="widget-card events">
+                <i class="fas fa-calendar-day widget-icon"></i>
+                <div class="widget-content">
+                    <div class="widget-title">Events Today</div>
+                    <div class="widget-value">1</div>
+                </div>
+            </div>
+
+            <!-- Widget 3: Pending Orders -->
+            <div class="widget-card orders">
+                <i class="fas fa-hamburger widget-icon"></i>
+                <div class="widget-content">
+                    <div class="widget-title">Pending F&B Orders</div>
+                    <div class="widget-value">8</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <h2 class="section-title">Aktivitas Terkini</h2>
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Kategori</th>
+                        <th>Deskripsi Aktivitas</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15:28 WIB</td>
+                        <td>Order F&B</td>
+                        <td>#TRX-9908 - 2x Nasi Goreng, 1x Es Kopi Susu (Meja PC 12)</td>
+                        <td><span class="status-badge processing">Processing</span></td>
+                    </tr>
+                    <tr>
+                        <td>15:15 WIB</td>
+                        <td>PC Rental</td>
+                        <td>#TRX-9907 - VIP Room (3 Jam) oleh Sherly Basudara</td>
+                        <td><span class="status-badge running">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>14:50 WIB</td>
+                        <td>User Alert</td>
+                        <td>New Registration - #USR-8012 (guest_99)</td>
+                        <td><span class="status-badge running" style="color:var(--cyber-white); border-color:var(--cyber-white);">Info</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

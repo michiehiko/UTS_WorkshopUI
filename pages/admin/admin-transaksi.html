@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Transaksi - Phantom Admin</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/11_kelola_transaksi_admin.css">
+</head>
+
+<body>
+
+    <!-- Administrator Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="admin-dashboard.html" class="nav-brand logo">PHANTOM <span>ADMIN</span></a>
+
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-artikel.html">Artikel</a>
+            <a href="admin-produk.html">Katalog</a>
+            <a href="admin-transaksi.html" class="active">Transaksi</a>
+            <a href="admin-pengguna.html">Pengguna</a>
+        </div>
+
+        <a href="../../index.html" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Admin Header Section -->
+        <header class="admin-header">
+            <h1 class="page-title">Manajemen Transaksi & Order</h1>
+        </header>
+
+        <!-- Transactions Data Table -->
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID Transaksi</th>
+                        <th>Pelanggan</th>
+                        <th>Rincian Order</th>
+                        <th>Total</th>
+                        <th>Waktu</th>
+                        <th>Status Order</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Transaction 1: PC Rental + Cafe (Pending Payment) -->
+                    <tr>
+                        <td style="font-family: 'Orbitron', sans-serif; color: var(--cyber-white);">#TRX-9905</td>
+                        <td>Akito Yamada</td>
+                        <td class="td-items">
+                            1x VIP Room (2 Jam)<br>
+                            1x Nasi Goreng Phantom
+                        </td>
+                        <td style="font-weight: bold; color: var(--demon-red);">Rp 72.000</td>
+                        <td>10 Jun 2026<br>14:30 WIB</td>
+                        <td>
+                            <select class="status-dropdown">
+                                <option value="pending" selected>Pending Pay</option>
+                                <option value="processing">Processing</option>
+                                <option value="active">Active (PC)</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </td>
+                        <td class="td-actions">
+                            <button class="btn-action verify" title="Verifikasi Pembayaran"><i
+                                    class="fas fa-check-circle"></i></button>
+                            <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Transaction 2: Cafe Order Only (Processing) -->
+                    <tr>
+                        <td style="font-family: 'Orbitron', sans-serif; color: var(--cyber-white);">#TRX-9904</td>
+                        <td>Sherly Basudara</td>
+                        <td class="td-items">
+                            2x Es Kopi Susu Hacker<br>
+                            1x Kentang Goreng Keju
+                        </td>
+                        <td style="font-weight: bold; color: var(--demon-red);">Rp 51.000</td>
+                        <td>10 Jun 2026<br>14:15 WIB</td>
+                        <td>
+                            <select class="status-dropdown">
+                                <option value="pending">Pending Pay</option>
+                                <option value="processing" selected>Processing</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </td>
+                        <td class="td-actions">
+                            <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Transaction 3: PC Rental Active -->
+                    <tr>
+                        <td style="font-family: 'Orbitron', sans-serif; color: var(--cyber-white);">#TRX-9900</td>
+                        <td>Hacker Anon</td>
+                        <td class="td-items">
+                            1x Semi-Private Room (5 Jam)
+                        </td>
+                        <td style="font-weight: bold; color: var(--demon-red);">Rp 75.000</td>
+                        <td>10 Jun 2026<br>11:00 WIB</td>
+                        <td>
+                            <select class="status-dropdown">
+                                <option value="pending">Pending Pay</option>
+                                <option value="active" selected>Active (PC)</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </td>
+                        <td class="td-actions">
+                            <button class="btn-action time" title="Tambah / Kurangi Waktu PC"><i
+                                    class="fas fa-clock"></i></button>
+                            <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

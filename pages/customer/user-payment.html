@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Phantom Netcafe</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/06_pembayaran_cust.css">
+</head>
+
+<body>
+
+    <!-- Shared Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="../../index.html" class="nav-brand logo">PHANTOM Netcafe</a>
+
+        <div class="nav-links">
+            <a href="user-dashboard.html">Dashboard</a>
+            <a href="user-katalog.html">Katalog</a>
+            <a href="arsip-artikel.html">Komunitas</a>
+            <a href="user-history.html">History</a>
+        </div>
+
+        <a href="user-cart.html" class="cart-icon-container">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge">2</span>
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Back Button -->
+        <div class="back-btn-container">
+            <a href="user-cart.html" class="btn-ghost-red">
+                <i class="fas fa-arrow-left"></i> Kembali ke Keranjang
+            </a>
+        </div>
+
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Pembayaran</h1>
+            <p class="page-subtitle">Selesaikan transaksi Anda melalui metode pembayaran yang tersedia.</p>
+        </header>
+
+        <!-- Payment Layout (Grid) -->
+        <div class="payment-layout">
+            
+            <!-- Left Side: Payment Methods -->
+            <section class="payment-section">
+                <h2 class="section-title">Pilih Metode Pembayaran</h2>
+                
+                <div class="payment-methods">
+                    <!-- Method 1 -->
+                    <label class="payment-method-card">
+                        <input type="radio" name="payment_method" value="qris" checked>
+                        <div class="method-content">
+                            <i class="fas fa-qrcode method-icon"></i>
+                            <span class="method-name">QRIS</span>
+                        </div>
+                    </label>
+
+                    <!-- Method 2 -->
+                    <label class="payment-method-card">
+                        <input type="radio" name="payment_method" value="ewallet">
+                        <div class="method-content">
+                            <i class="fas fa-wallet method-icon"></i>
+                            <span class="method-name">E-Wallet</span>
+                        </div>
+                    </label>
+
+                    <!-- Method 3 -->
+                    <label class="payment-method-card">
+                        <input type="radio" name="payment_method" value="transfer">
+                        <div class="method-content">
+                            <i class="fas fa-university method-icon"></i>
+                            <span class="method-name">Transfer Bank</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Dynamic Form Fields (Simulated for E-Wallet / Transfer) -->
+                <div class="payment-form">
+                    <h3 class="section-title" style="font-size: 1.2rem; border: none; padding: 0; margin-bottom: 20px;">Detail Pembayaran</h3>
+                    <div class="payment-form-group">
+                        <label for="promo_code">Kode Promo (Opsional)</label>
+                        <input type="text" id="promo_code" class="payment-input" placeholder="Masukkan kode promo">
+                    </div>
+                    <div class="payment-form-group">
+                        <label for="phone_number">Nomor HP / Akun E-Wallet</label>
+                        <input type="text" id="phone_number" class="payment-input" placeholder="081234567890">
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Side: Order Summary -->
+            <aside class="cart-summary">
+                <h2 class="section-title" style="margin-bottom: 25px;">Ringkasan</h2>
+                
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Rp 68.000</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Pajak (10%)</span>
+                    <span>Rp 6.800</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>Total Bayar</span>
+                    <span>Rp 74.800</span>
+                </div>
+
+                <!-- Pay Button -->
+                <button class="btn-primary" onclick="alert('Simulasi: Menuju halaman proses/konfirmasi pembayaran.')">
+                    <i class="fas fa-lock"></i> Bayar Sekarang
+                </button>
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

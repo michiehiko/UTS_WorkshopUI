@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Produk - Phantom Admin</title>
+    <!-- Link to the main shared stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Page-Specific Styles -->
+    <link rel="stylesheet" href="../../assets/css/09_kelola_produk_admin.css">
+</head>
+
+<body>
+
+    <!-- Administrator Top Navigation Bar -->
+    <nav class="top-navbar">
+        <a href="admin-dashboard.html" class="nav-brand logo">PHANTOM <span>ADMIN</span></a>
+
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-artikel.html">Artikel</a>
+            <a href="admin-produk.html" class="active">Katalog</a>
+            <a href="admin-transaksi.html">Transaksi</a>
+            <a href="admin-pengguna.html">Pengguna</a>
+        </div>
+
+        <a href="../../index.html" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container">
+
+        <!-- Admin Header Section -->
+        <header class="admin-header">
+            <h1 class="page-title">Manajemen Katalog Produk</h1>
+            <button id="btn-tambah" class="btn-primary">
+                <i class="fas fa-plus"></i> Tambah Produk
+            </button>
+        </header>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label for="filter-kategori" style="color: #B0B0B0; font-family: 'Rajdhani', sans-serif;">Filter
+                    Kategori:</label>
+                <select id="filter-kategori" class="admin-input" style="width: auto; padding: 5px 10px;">
+                    <option value="all">Semua Kategori</option>
+                    <option value="pc">Rental PC</option>
+                    <option value="fnb">Menu Cafe (F&B)</option>
+                    <option value="event">Tiket Event</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Data Table -->
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Gambar</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok / Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Item 1: PC Rental -->
+                    <tr>
+                        <td>#PRD-PC1</td>
+                        <td class="td-img"><img
+                                src="https://i.pinimg.com/736x/b0/5b/47/b05b47f93f1c4c56f08cfa30c31469da.jpg"
+                                alt="VIP Room"></td>
+                        <td>VIP Room - Private</td>
+                        <td>Rental PC</td>
+                        <td class="td-price">Rp 25.000 / Jam</td>
+                        <td>Tersedia (10 PC)</td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Item 2: F&B -->
+                    <tr>
+                        <td>#PRD-FB1</td>
+                        <td class="td-img"><img
+                                src="https://i.pinimg.com/1200x/f0/71/9f/f0719ffc75c241e47f97a528b9673e92.jpg"
+                                alt="Chococino Phantom"></td>
+                        <td>Chococino Phantom</td>
+                        <td>Menu Cafe</td>
+                        <td class="td-price">Rp 18.000</td>
+                        <td>Tersedia (50 porsi)</td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+
+                    <!-- Item 3: Event -->
+                    <tr>
+                        <td>#PRD-EV1</td>
+                        <td class="td-img"><img
+                                src="https://i.pinimg.com/736x/36/9e/32/369e32c223044bde54e457fe0cba0049.jpg"
+                                alt="Tiket Nobar"></td>
+                        <td>Tiket Nobar VCT Grand Final</td>
+                        <td>Tiket Event</td>
+                        <td class="td-price">Rp 50.000</td>
+                        <td>Terbatas (15/50 Kursi)</td>
+                        <td class="td-actions">
+                            <button class="btn-action edit" title="Edit"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" title="Hapus"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modal Overlay for Add/Edit Product -->
+        <div id="crud-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modal-title-text"><i class="fas fa-box-open"></i> Form Produk</h2>
+                    <button class="btn-close-modal" id="btn-close" aria-label="Close modal">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="produk-form" action="#" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nama_produk">Nama Produk / Layanan</label>
+                                <input type="text" id="nama_produk" class="admin-input"
+                                    placeholder="Masukkan nama produk" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kategori_produk">Kategori</label>
+                                <select id="kategori_produk" class="admin-input" required>
+                                    <option value="">-- Pilih Kategori --</option>
+                                    <option value="pc">Rental PC</option>
+                                    <option value="fnb">Menu Cafe (F&B)</option>
+                                    <option value="event">Tiket Event</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="harga">Harga (Rp)</label>
+                                <input type="number" id="harga" class="admin-input" placeholder="25000" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="stok">Stok / Kapasitas</label>
+                                <input type="text" id="stok" class="admin-input" placeholder="Misal: 10 PC / Tersedia"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="url_gambar">URL Gambar Produk</label>
+                            <input type="url" id="url_gambar" class="admin-input"
+                                placeholder="https://example.com/image.jpg">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deskripsi">Deskripsi & Spesifikasi</label>
+                            <textarea id="deskripsi" class="admin-input"
+                                placeholder="Tuliskan spesifikasi PC, resep menu, atau detail event..."
+                                required></textarea>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary" id="btn-cancel">Batal</button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Simpan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('crud-modal');
+            const btnTambah = document.getElementById('btn-tambah');
+            const btnClose = document.getElementById('btn-close');
+            const btnCancel = document.getElementById('btn-cancel');
+
+            // Also select edit buttons from table to show modal
+            const editButtons = document.querySelectorAll('.btn-action.edit');
+
+            // Open Modal Function
+            const openModal = () => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('visible');
+                }, 10);
+            };
+
+            // Close Modal Function
+            const closeModal = () => {
+                modal.classList.remove('visible');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // Wait for transition
+            };
+
+            // Event Listeners
+            btnTambah.addEventListener('click', openModal);
+            btnClose.addEventListener('click', closeModal);
+            btnCancel.addEventListener('click', closeModal);
+
+            editButtons.forEach(btn => {
+                btn.addEventListener('click', openModal);
+            });
+
+            // Close on outside click
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
